@@ -1,0 +1,20 @@
+cc_binary {
+    name: "include-gen",
+
+    defaults: [
+        "btfparse-defaults"
+    ],
+
+    srcs: [
+        "src/main.cpp"
+    ],
+
+    header_libs: [
+        "btfparse-utils"
+    ],
+
+    static_libs: [
+        "btfparse-filereader",
+        "btfparse"
+    ]
+}

@@ -1,0 +1,21 @@
+cc_binary {
+    name: "dump-btf",
+
+    defaults: [
+        "btfparse-defaults"
+    ],
+
+    srcs: [
+        "src/main.cpp",
+        "src/utils.cpp"
+    ],
+
+    header_libs: [
+        "btfparse-utils"
+    ],
+
+    static_libs: [
+        "btfparse-filereader",
+        "btfparse"
+    ]
+}

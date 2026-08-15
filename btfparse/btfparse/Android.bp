@@ -1,0 +1,32 @@
+cc_library {
+    name: "btfparse",
+
+    host_supported: true,
+
+    defaults: [
+        "btfparse-defaults"
+    ],
+
+    srcs: [
+        "src/ibtf.cpp",
+        "src/ibtfheadergenerator.cpp",
+        "src/btf.cpp",
+        "src/btfheadergenerator.cpp"
+    ],
+
+    local_include_dirs: [
+        "include"
+    ],
+
+    export_include_dirs: [
+        "include"
+    ],
+
+    header_libs: [
+        "btfparse-utils"
+    ],
+
+    static_libs: [
+        "btfparse-filereader"
+    ]
+}

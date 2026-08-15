@@ -26,8 +26,8 @@ public:
   static Ptr create(const std::filesystem::path &path);
   virtual ~MemoryFileAdapter() override;
 
-  virtual bool seek(std::uint64_t offset) override;
-  virtual std::uint64_t offset() const override;
+  virtual bool seek(std::size_t offset) override;
+  virtual std::size_t offset() const override;
   virtual bool read(std::uint8_t *buffer, std::size_t size) override;
 
 private:

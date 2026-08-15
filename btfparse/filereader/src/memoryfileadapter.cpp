@@ -55,7 +55,7 @@ IStream::Ptr MemoryFileAdapter::create(const std::filesystem::path &path) {
     std::size_t pos = 0;
 
     do {
-      auto read_size = std::min(file_size - pos, 4096UL);
+      auto read_size = std::min(file_size - pos, static_cast<size_t>(4096));
 
       read_res = ::read(fd, &file_buffer[pos], read_size);
 
@@ -78,7 +78,7 @@ IStream::Ptr MemoryFileAdapter::create(const std::filesystem::path &path) {
   }
 }
 
-bool MemoryFileAdapter::seek(std::uint64_t offset) {
+bool MemoryFileAdapter::seek(std::size_t offset) {
   if (offset >= file_buffer_size) {
     return false;
   }
@@ -88,8 +88,8 @@ bool MemoryFileAdapter::seek(std::uint64_t offset) {
   return true;
 }
 
-std::uint64_t MemoryFileAdapter::offset() const {
-  return static_cast<std::uint64_t>(file_pos);
+std::size_t MemoryFileAdapter::offset() const {
+  return file_pos;
 }
 
 bool MemoryFileAdapter::read(std::uint8_t *buffer, std::size_t size) {

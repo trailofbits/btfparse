@@ -20,8 +20,8 @@ public:
   IStream() = default;
   virtual ~IStream() = default;
 
-  virtual bool seek(std::uint64_t offset) = 0;
-  virtual std::uint64_t offset() const = 0;
+  virtual bool seek(std::size_t offset) = 0;
+  virtual std::size_t offset() const = 0;
 
   virtual bool read(std::uint8_t *buffer, std::size_t size) = 0;
 

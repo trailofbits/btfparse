@@ -1,0 +1,17 @@
+cc_defaults {
+    name: "btfparse-defaults",
+
+    cppflags: [
+        "-fexceptions",
+        "-Wall",
+        "-Wconversion",
+        "-Wunused",
+        "-Wshadow",
+        "-fvisibility=hidden",
+        "-Werror",
+        "-Wno-deprecated-declarations",
+        "-O2",
+        "-DNDEBUG",
+        "-g0"
+    ]
+}

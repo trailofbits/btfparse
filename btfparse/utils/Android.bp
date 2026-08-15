@@ -1,0 +1,9 @@
+cc_library_headers {
+    name: "btfparse-utils",
+
+    host_supported: true,
+
+    export_include_dirs: [
+        "include"
+    ]
+}

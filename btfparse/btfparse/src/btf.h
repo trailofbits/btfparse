@@ -138,10 +138,10 @@ public:
                    IFileReader &file_reader) noexcept;
 
   static Result<std::string, BTFError>
-  parseString(const BTFFileList &btf_file_list, std::uint64_t offset) noexcept;
+  parseString(const BTFFileList &btf_file_list, std::size_t offset) noexcept;
 
   static Result<std::string, BTFError>
-  parseString(IFileReader &file_reader, std::uint64_t offset) noexcept;
+  parseString(IFileReader &file_reader, std::size_t offset) noexcept;
 
   friend class IBTF;
 };

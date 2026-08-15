@@ -39,9 +39,9 @@ void FileReader::setEndianness(bool little_endian) {
   setEndianness(d->context, little_endian);
 }
 
-void FileReader::seek(std::uint64_t offset) { seek(d->context, offset); }
+void FileReader::seek(std::size_t offset) { seek(d->context, offset); }
 
-std::uint64_t FileReader::offset() const { return offset(d->context); }
+std::size_t FileReader::offset() const { return offset(d->context); }
 
 void FileReader::read(std::uint8_t *buffer, std::size_t size) {
   read(d->context, buffer, size);
@@ -63,7 +63,7 @@ void FileReader::setEndianness(Context &context, bool little_endian) {
   context.little_endian = little_endian;
 }
 
-void FileReader::seek(Context &context, std::uint64_t offset) {
+void FileReader::seek(Context &context, std::size_t offset) {
   if (!context.stream->seek(offset)) {
     throw FileReaderError(
         {FileReaderErrorInformation::Code::IOError,
@@ -71,7 +71,7 @@ void FileReader::seek(Context &context, std::uint64_t offset) {
   }
 }
 
-std::uint64_t FileReader::offset(Context &context) {
+std::size_t FileReader::offset(Context &context) {
   return context.stream->offset();
 }
 
