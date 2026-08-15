@@ -21,8 +21,8 @@ public:
 
   virtual void setEndianness(bool little_endian) override;
 
-  virtual void seek(std::uint64_t offset) override;
-  virtual std::uint64_t offset() const override;
+  virtual void seek(std::size_t offset) override;
+  virtual std::size_t offset() const override;
 
   virtual void read(std::uint8_t *buffer, std::size_t size) override;
   virtual std::uint8_t u8() override;
@@ -44,8 +44,8 @@ public:
 
   static void setEndianness(Context &context, bool little_endian);
 
-  static void seek(Context &context, std::uint64_t offset);
-  static std::uint64_t offset(Context &context);
+  static void seek(Context &context, std::size_t offset);
+  static std::size_t offset(Context &context);
 
   static void read(Context &context, std::uint8_t *buffer, std::size_t size);
   static std::uint8_t u8(Context &context);

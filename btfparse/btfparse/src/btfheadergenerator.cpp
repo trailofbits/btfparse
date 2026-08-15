@@ -314,7 +314,7 @@ bool BTFHeaderGenerator::materializePadding(Context &context) {
 }
 
 bool BTFHeaderGenerator::materializeStructPadding(
-    Context &context, std::uint32_t id, StructBTFType &struct_btf_type) {
+    Context &context, [[maybe_unused]] std::uint32_t id, StructBTFType &struct_btf_type) {
   auto member_list = std::move(struct_btf_type.member_list);
   struct_btf_type.member_list.clear();
 
@@ -807,6 +807,8 @@ bool BTFHeaderGenerator::setTypeName(Context &context, std::uint32_t id,
   case BTFKind::Fwd: {
     auto &fwd_btf_type = getTypeAsMutable<FwdBTFType>(btf_type);
     fwd_btf_type.name = name;
+
+    return true;
   }
 
   default:
@@ -1571,7 +1573,8 @@ bool BTFHeaderGenerator::generateType(Context &context,
 
 bool BTFHeaderGenerator::generateType(
     Context &context, std::stringstream &buffer, std::uint32_t id,
-    const FuncProtoBTFType &func_proto_btf_type, bool as_type_definition) {
+    const FuncProtoBTFType &func_proto_btf_type,
+    [[maybe_unused]] bool as_type_definition) {
 
   filterFuncProtoModifiers(context);
   generateTypeHeader(context, buffer, id);

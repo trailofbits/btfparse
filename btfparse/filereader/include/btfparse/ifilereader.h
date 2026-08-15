@@ -27,7 +27,7 @@ struct FileReaderErrorInformation final {
   };
 
   struct ReadOperation final {
-    std::uint64_t offset{};
+    std::size_t offset{};
     std::size_t size{};
   };
 
@@ -90,8 +90,8 @@ public:
 
   virtual void setEndianness(bool little_endian) = 0;
 
-  virtual void seek(std::uint64_t offset) = 0;
-  virtual std::uint64_t offset() const = 0;
+  virtual void seek(std::size_t offset) = 0;
+  virtual std::size_t offset() const = 0;
 
   virtual void read(std::uint8_t *buffer, std::size_t size) = 0;
   virtual std::uint8_t u8() = 0;

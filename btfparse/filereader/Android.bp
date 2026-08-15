@@ -1,0 +1,27 @@
+cc_library {
+    name: "btfparse-filereader",
+
+    host_supported: true,
+
+    defaults: [
+        "btfparse-defaults"
+    ],
+
+    srcs: [
+        "src/ifilereader.cpp",
+        "src/filereader.cpp",
+        "src/memoryfileadapter.cpp"
+    ],
+
+    local_include_dirs: [
+        "include"
+    ],
+
+    export_include_dirs: [
+        "include"
+    ],
+
+    header_libs: [
+        "btfparse-utils"
+    ]
+}

@@ -968,7 +968,7 @@ BTF::parseDataSecData(const BTFFileList &btf_file_list,
 }
 
 Result<std::string, BTFError> BTF::parseString(const BTFFileList &btf_file_list,
-                                               std::uint64_t offset) noexcept {
+                                               std::size_t offset) noexcept {
   std::uint32_t start_offset{};
 
   for (const auto &btf_file : btf_file_list) {
@@ -996,7 +996,7 @@ Result<std::string, BTFError> BTF::parseString(const BTFFileList &btf_file_list,
 }
 
 Result<std::string, BTFError> BTF::parseString(IFileReader &file_reader,
-                                               std::uint64_t offset) noexcept {
+                                               std::size_t offset) noexcept {
 
   Result<std::string, BTFError> output;
 
